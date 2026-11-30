@@ -16,6 +16,10 @@ def create_app():
 
     app.register_blueprint(product_bp, url_prefix="/api/product")
 
+    @app.get("/api/v1/health")
+    def health():
+        return {"status": "ok"}
+
     with app.app_context():
         db.create_all()
 

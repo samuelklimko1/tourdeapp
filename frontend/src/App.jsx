@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getHealth, getProducts, createProduct, updateProduct, deleteProduct } from "./api";
+import { getHealth, getTeam, getProducts, createProduct, updateProduct, deleteProduct } from "./api";
 import ProductForm from "./ProductForm";
 import ProductTable from "./ProductTable";
 
@@ -7,6 +7,7 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [editingProduct, setEditingProduct] = useState(null);
   const [healthStatus, setHealthStatus] = useState(null);
+  const [team, setTeam] = useState(null);
 
   async function loadProducts() {
     try {
@@ -22,6 +23,9 @@ export default function App() {
     getHealth()
       .then(({ status }) => setHealthStatus(status.toUpperCase()))
       .catch(() => setHealthStatus("Unavailable"));
+    getTeam()
+      .then(setTeam)
+      .catch((error) => console.error("Failed to load team:", error));
   }, []);
 
   async function handleCreate(product) {
@@ -56,6 +60,13 @@ export default function App() {
         onEdit={setEditingProduct}
         onDelete={handleDelete}
       />
+
+      {team && (
+        <footer className="team-signature" aria-label="Project team">
+          <strong>{team.name}</strong>
+          <span>{team.members.join(", ")}</span>
+        </footer>
+      )}
     </div>
   );
 }

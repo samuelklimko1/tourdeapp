@@ -93,6 +93,16 @@ button:hover {
   gap: 6px;
 }
 
+.team-signature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+  font-size: 14px;
+}
+
 p {
   color: #555;
   font-size: 14px;

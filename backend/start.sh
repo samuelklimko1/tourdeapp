@@ -7,7 +7,8 @@ python -c "
 import os, socket, time
 host = os.environ.get('FLASK_DB_HOST', 'localhost')
 port = int(os.environ.get('FLASK_DB_PORT', '3306'))
-for _ in range(30):
+# A fresh MySQL instance on Tour de Cloud can take over 30 seconds to initialize.
+for _ in range(90):
     try:
         socket.create_connection((host, port), timeout=2).close()
         break

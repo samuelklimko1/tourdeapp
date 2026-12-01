@@ -3,6 +3,7 @@ from urllib.parse import quote_plus
 
 
 class Config:
+    PUBLIC_WEB_ORIGIN: str = os.getenv("PUBLIC_WEB_ORIGIN", "http://localhost:3000")
     FLASK_DB_HOST: str = os.getenv("FLASK_DB_HOST", "localhost")
     FLASK_DB_PORT: str = os.getenv("FLASK_DB_PORT", "3306")
     FLASK_DB_NAME: str = os.getenv("FLASK_DB_NAME", "product")

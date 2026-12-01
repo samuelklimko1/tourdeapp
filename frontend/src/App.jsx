@@ -2,10 +2,19 @@ import { useState, useEffect } from "react";
 import { getHealth, getTeam, getProducts, createProduct, updateProduct, deleteProduct } from "./api";
 import ProductForm from "./ProductForm";
 import ProductTable from "./ProductTable";
+import StopDetailPage from "./StopDetailPage";
 import StopsPage from "./StopsPage";
 
 export default function App() {
-  const isStopsPage = /^\/stops(?:\/|$)/.test(window.location.pathname);
+  const { pathname } = window.location;
+  const stopMatch = pathname.match(/^\/stops\/([^/]+)\/?$/);
+  const isStopsSection = Boolean(stopMatch) || /^\/stops\/?$/.test(pathname);
+  let page = <HomePage />;
+  if (stopMatch) {
+    page = <StopDetailPage id={stopMatch[1]} />;
+  } else if (isStopsSection) {
+    page = <StopsPage />;
+  }
 
   return (
     <>
@@ -15,12 +24,12 @@ export default function App() {
             <img src="/brand/logo-color.svg" alt="" width="289" height="90" />
           </a>
           <nav className="app-nav" aria-label="Main">
-            <a href="/" aria-current={!isStopsPage ? "page" : undefined}>Home</a>
-            <a href="/stops" aria-current={isStopsPage ? "page" : undefined}>Stops</a>
+            <a href="/" aria-current={!isStopsSection ? "page" : undefined}>Home</a>
+            <a href="/stops" aria-current={isStopsSection ? "page" : undefined}>Stops</a>
           </nav>
         </div>
       </header>
-      {isStopsPage ? <StopsPage /> : <HomePage />}
+      {page}
     </>
   );
 }

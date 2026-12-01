@@ -24,6 +24,15 @@ export async function getStops(signal) {
   return res.json();
 }
 
+export async function getStop(id, signal) {
+  const res = await fetch(`${API_URL}/v1/stops/${encodeURIComponent(id)}`, { signal });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new Error(`Failed to load stop (${res.status})`);
+  }
+  return res.json();
+}
+
 export async function getProducts() {
   const res = await fetch(`${API_URL}/product`);
   return res.json();

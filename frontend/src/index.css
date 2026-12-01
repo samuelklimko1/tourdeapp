@@ -118,6 +118,12 @@ a {
   font-weight: 700;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 750;
+}
+
 .page-content {
   padding-block: clamp(28px, 5vw, 52px);
 }
@@ -221,6 +227,39 @@ button:hover {
 .stop-link:hover {
   border-color: var(--education-blue);
   text-decoration: underline;
+}
+
+.stop-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(24px, 5vw, 48px);
+  align-items: start;
+}
+
+.stop-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.stop-amenities {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--divider);
+}
+
+.stop-amenities div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.stop-amenities dd {
+  margin: 0;
+  color: var(--deep-blue);
+  font-weight: 750;
 }
 
 .team-signature {

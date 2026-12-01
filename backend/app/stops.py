@@ -1,4 +1,6 @@
 import re
+from hashlib import sha256
+from hmac import compare_digest
 from urllib.parse import urlsplit
 
 from flask import Blueprint, abort, current_app, jsonify, request
@@ -13,6 +15,25 @@ BOOLEAN_FIELDS = ("wheelchair_accessible", "has_shelter", "has_ticket_machine")
 INPUT_FIELDS = frozenset(("name", "image_url", *BOOLEAN_FIELDS))
 INVALID_URI_CHARACTER = re.compile(r"[^A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]|%(?![0-9A-Fa-f]{2})")
 MAX_STOP_ID = 2**31 - 1
+
+
+@stops_bp.before_request
+def require_stop_admin():
+    if request.method not in {"POST", "PUT", "DELETE"}:
+        return None
+
+    authorization = request.authorization
+    if authorization is not None and authorization.type == "bearer" and authorization.token:
+        supplied_digest = sha256(authorization.token.encode()).hexdigest().encode("ascii")
+        expected_digest = current_app.config["STOP_ADMIN_TOKEN_SHA256"].lower().encode()
+        if compare_digest(supplied_digest, expected_digest):
+            return None
+
+    return (
+        {"error": "Missing or invalid administrator API key"},
+        401,
+        {"WWW-Authenticate": "Bearer"},
+    )
 
 
 def serialize_stop(stop: Stop) -> dict[str, int | str | bool | None]:

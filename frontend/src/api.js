@@ -16,6 +16,14 @@ export async function getTeam() {
   return res.json();
 }
 
+export async function getStops(signal) {
+  const res = await fetch(`${API_URL}/v1/stops`, { signal });
+  if (!res.ok) {
+    throw new Error(`Failed to load stops (${res.status})`);
+  }
+  return res.json();
+}
+
 export async function getProducts() {
   const res = await fetch(`${API_URL}/product`);
   return res.json();
